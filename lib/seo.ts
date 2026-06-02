@@ -1,6 +1,7 @@
 // lib/seo.ts
 import type { Metadata } from 'next'
 import { siteConfig, APP_URL } from '@/config/site'
+import type { TripRoute } from '@/data/trips'
 
 interface GenerateMetadataOptions {
   title?: string
@@ -25,7 +26,7 @@ export function generateMetadata({
 
   const fullDescription = description ?? siteConfig.descriptionAr
   const url = `${APP_URL}${path}`
-  const image = ogImage ?? `${APP_URL}/og-image.png`
+  const image = ogImage ?? `${APP_URL}/opengraph-image`
 
   return {
     title: fullTitle,
@@ -142,5 +143,29 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
         text: faq.answer,
       },
     })),
+  }
+}
+
+/**
+ * Trip page JSON-LD schema (TravelAction)
+ */
+export function tripSchema(trip: TripRoute) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TravelAction',
+    name: `السفر من ${trip.fromAr} إلى ${trip.toAr}`,
+    fromLocation: {
+      '@type': 'Place',
+      name: trip.fromAr,
+    },
+    toLocation: {
+      '@type': 'Place',
+      name: trip.toAr,
+    },
+    distance: {
+      '@type': 'Distance',
+      name: `${trip.distance} كم`,
+    },
+    url: `${APP_URL}/trip/${trip.slug}`,
   }
 }

@@ -4,14 +4,20 @@ import type { ReactNode } from 'react'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { AnalyticsScripts } from '@/components/layout/analytics'
 import { generateMetadata as genMeta } from '@/lib/seo'
 import { websiteSchema } from '@/lib/seo'
 import './globals.css'
 
-export const metadata: Metadata = genMeta({
-  title: undefined,
-  description: 'حاسبة البنزين الأولى في مصر — احسب تكلفة الرحلة، مصروف الشهر، وقارن أسعار الوقود في ثوان',
-})
+export const metadata: Metadata = {
+  ...genMeta({
+    title: undefined,
+    description: 'حاسبة البنزين الأولى في مصر — احسب تكلفة الرحلة، مصروف الشهر، وقارن أسعار الوقود في ثوان',
+  }),
+  verification: {
+    google: process.env.NEXT_PUBLIC_GSC_CODE || 'YOUR_GSC_CODE',
+  },
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -45,6 +51,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Footer />
           </div>
         </ThemeProvider>
+        <AnalyticsScripts />
       </body>
     </html>
   )
