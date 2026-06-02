@@ -123,9 +123,6 @@ export function calculatePriceImpact(
   }
 }
 
-/**
- * Format Egyptian Pounds
- */
 export function formatEGP(amount: number): string {
   return new Intl.NumberFormat('ar-EG', {
     style: 'currency',
@@ -135,16 +132,9 @@ export function formatEGP(amount: number): string {
   }).format(amount)
 }
 
-/**
- * Format number with Arabic numerals
- */
 export function formatNumber(num: number, decimals = 1): string {
-  return new Intl.NumberFormat('ar-EG', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  }).format(num)
+  return new Intl.NumberFormat('ar-EG', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(num)
 }
 
-function round(n: number, decimals = 2): number {
-  return Math.round(n * 10 ** decimals) / 10 ** decimals
-}
+const round = (n: number, decimals = 2): number => Math.round(n * 10 ** decimals) / 10 ** decimals
+

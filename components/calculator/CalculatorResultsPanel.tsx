@@ -35,17 +35,15 @@ export function CalculatorResultsPanel({
   const isImpact = activeTab === 'impact'
 
   const handleShare = () => {
-    let text = ''
-    if (isTrip && tripResult) {
-      text = `تكلفة رحلتي: ${formatEGP(tripResult.totalCost)} لـ ${tripResult.distance} كم. احسب رحلتك على fuelmasr.com`
-    } else if (isImpact && impactResult) {
-      text = `معدل الزيادة في مصروفي الشهري للوقود: ${formatEGP(impactResult.monthlyIncrease)}. احسب تأثير الزيادة على fuelmasr.com`
-    } else if (result) {
-      text = `مصروف البنزين الشهري: ${formatEGP(result.monthlyCost)}. احسب تكلفة وقودك على fuelmasr.com`
-    }
+    const text = isTrip && tripResult
+      ? `تكلفة رحلتي: ${formatEGP(tripResult.totalCost)} لـ ${tripResult.distance} كم. احسب رحلتك على fuelmasr.com`
+      : isImpact && impactResult
+      ? `معدل الزيادة في مصروفي الشهري للوقود: ${formatEGP(impactResult.monthlyIncrease)}. احسب تأثير الزيادة على fuelmasr.com`
+      : result
+      ? `مصروف البنزين الشهري: ${formatEGP(result.monthlyCost)}. احسب تكلفة وقودك على fuelmasr.com`
+      : ''
     if (typeof window !== 'undefined' && navigator.share) {
-      navigator.share({ title: 'فيول مصر - حاسبة البنزين', text, url: window.location.href })
-        .catch(err => console.log(err))
+      navigator.share({ title: 'فيول مصر - حاسبة البنزين', text, url: window.location.href }).catch(err => console.log(err))
     }
   }
 

@@ -101,16 +101,15 @@ export function FuelCalculator({ overrideInputs }: FuelCalculatorProps) {
   }
 
   const handleCopy = () => {
-    let text = ''
-    if (activeTab === 'trip' && tripResult) {
-      text = `حساب تكلفة الرحلة - فيول مصر\nمسافة الرحلة: ${tripResult.distance} كم\nالتكلفة الإجمالية: ${formatEGP(tripResult.totalCost)}\nعدد الركاب: ${inputs.passengers} فرد\nالتكلفة للفرد: ${formatEGP(tripResult.totalCost / (inputs.passengers ?? 1))}\nfuelmasr.com`
-    } else if (activeTab === 'impact' && impactResult) {
-      text = `تأثير زيادة الأسعار - فيول مصر\nالمصروف القديم: ${formatEGP(impactResult.oldMonthlyCost)}\nالمصروف الجديد: ${formatEGP(impactResult.newMonthlyCost)}\nالزيادة الشهرية: ${formatEGP(impactResult.monthlyIncrease)}\nنسبة الارتفاع: ${impactResult.percentageIncrease}%\nfuelmasr.com`
-    } else if (result) {
-      text = `حساب البنزين - فيول مصر\nمسافة يومية: ${inputs.dailyDistance} كم\nالتكلفة اليومية: ${formatEGP(result.dailyCost)}\nالتكلفة الشهرية: ${formatEGP(result.monthlyCost)}\nالتكلفة السنوية: ${formatEGP(result.yearlyCost)}\nfuelmasr.com`
-    }
-    if (text) {
-      navigator.clipboard.writeText(text)
+    const lines = activeTab === 'trip' && tripResult
+      ? [`حساب تكلفة الرحلة - فيول مصر`, `مسافة الرحلة: ${tripResult.distance} كم`, `التكلفة الإجمالية: ${formatEGP(tripResult.totalCost)}`, `عدد الركاب: ${inputs.passengers} فرد`, `التكلفة للفرد: ${formatEGP(tripResult.totalCost / (inputs.passengers ?? 1))}`]
+      : activeTab === 'impact' && impactResult
+      ? [`تأثير زيادة الأسعار - فيول مصر`, `المصروف القديم: ${formatEGP(impactResult.oldMonthlyCost)}`, `المصروف الجديد: ${formatEGP(impactResult.newMonthlyCost)}`, `الزيادة الشهرية: ${formatEGP(impactResult.monthlyIncrease)}`, `نسبة الارتفاع: ${impactResult.percentageIncrease}%`]
+      : result
+      ? [`حساب البنزين - فيول مصر`, `مسافة يومية: ${inputs.dailyDistance} كم`, `التكلفة اليومية: ${formatEGP(result.dailyCost)}`, `التكلفة الشهرية: ${formatEGP(result.monthlyCost)}`, `التكلفة السنوية: ${formatEGP(result.yearlyCost)}`]
+      : []
+    if (lines.length) {
+      navigator.clipboard.writeText([...lines, 'fuelmasr.com'].join('\n'))
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     }

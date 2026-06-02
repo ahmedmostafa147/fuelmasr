@@ -9,7 +9,7 @@ interface AdSlotProps {
 }
 
 // Production: replace with real AdSense publisher ID
-const ADSENSE_CLIENT = 'ca-pub-XXXXXXXXXXXXXXXX'
+const ADSENSE_CLIENT = 'ca-pub-4426111979704485'
 
 export function AdSlot({ slot, format = 'auto', className = '', label = true }: AdSlotProps) {
   const adRef = useRef<HTMLModElement>(null)

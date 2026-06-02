@@ -1,7 +1,8 @@
 import React from 'react'
 import { Fuel, RotateCcw } from 'lucide-react'
-import { fuelPrices } from '@/data/fuel-prices'
 import { InputRow } from './InputRow'
+import { FuelTypeSelector } from './FuelTypeSelector'
+import { DistanceSlider } from './DistanceSlider'
 import type { CalculatorInputs } from '@/types'
 import type { TabType } from './CalculatorTabs'
 
@@ -39,37 +40,11 @@ export function CalculatorInputsPanel({
 
       <div className="space-y-5">
         {/* Distance Input */}
-        {isTrip ? (
-          <InputRow label="مسافة الرحلة" hint={`${inputs.tripDistance ?? 100} كم`}>
-            <input
-              type="range"
-              min="10"
-              max="1000"
-              step="10"
-              value={inputs.tripDistance ?? 100}
-              onChange={e => setInputs(p => ({ ...p, tripDistance: +e.target.value }))}
-              className="w-full h-2 rounded-full bg-[var(--surface-border)] appearance-none cursor-pointer accent-blue-500"
-            />
-            <div className="flex justify-between text-xs text-[var(--text-muted)]">
-              <span>10 كم</span><span>1000 كم</span>
-            </div>
-          </InputRow>
-        ) : (
-          <InputRow label="المسافة اليومية" hint={`${inputs.dailyDistance} كم`}>
-            <input
-              type="range"
-              min="5"
-              max="300"
-              step="5"
-              value={inputs.dailyDistance}
-              onChange={e => setInputs(p => ({ ...p, dailyDistance: +e.target.value }))}
-              className="w-full h-2 rounded-full bg-[var(--surface-border)] appearance-none cursor-pointer accent-orange-500"
-            />
-            <div className="flex justify-between text-xs text-[var(--text-muted)]">
-              <span>5 كم</span><span>300 كم</span>
-            </div>
-          </InputRow>
-        )}
+        <DistanceSlider
+          isTrip={isTrip}
+          value={isTrip ? (inputs.tripDistance ?? 100) : inputs.dailyDistance}
+          onChange={val => setInputs(p => (isTrip ? { ...p, tripDistance: val } : { ...p, dailyDistance: val }))}
+        />
 
         {/* Fuel Consumption */}
         <InputRow label="استهلاك الوقود" hint={`${inputs.consumption} لتر/100كم`}>
@@ -89,21 +64,10 @@ export function CalculatorInputsPanel({
 
         {/* Fuel Type selector */}
         <InputRow label="نوع الوقود">
-          <div className="grid grid-cols-4 gap-2">
-            {fuelPrices.map(fuel => (
-              <button
-                key={fuel.type}
-                onClick={() => setInputs(p => ({ ...p, fuelType: fuel.type }))}
-                className={`py-2.5 rounded-xl text-xs font-bold border-2 transition-all duration-200 ${
-                  inputs.fuelType === fuel.type
-                    ? `bg-gradient-to-br ${fuel.gradient} text-white border-transparent shadow-md scale-105`
-                    : 'border-[var(--surface-border)] text-[var(--text-secondary)] hover:border-orange-500/40'
-                }`}
-              >
-                {fuel.nameAr.replace('بنزين ', '').replace('سولار', '🚛')}
-              </button>
-            ))}
-          </div>
+          <FuelTypeSelector
+            selectedType={inputs.fuelType}
+            onChange={type => setInputs(p => ({ ...p, fuelType: type }))}
+          />
         </InputRow>
 
         {/* Price Inputs */}
