@@ -1,6 +1,7 @@
 import React from 'react'
 import { X, Calendar, TrendingUp, Info, Fuel } from 'lucide-react'
 import { getFuelInfo } from '@/data/fuel-prices'
+import { PriceDisplay } from './PriceDisplay'
 
 interface FuelDetailsModalProps {
   fuelType: string | null
@@ -64,13 +65,13 @@ export function FuelDetailsModal({
             </h4>
             <div className="grid grid-cols-3 gap-2 text-center">
               {[
-                { label: 'تعبئة 50 لتر', value: `${fillCost50.toFixed(0)} ج.م` },
-                { label: 'لكل 100 كم (8لتر)', value: `${cost100km8L.toFixed(0)} ج.م` },
-                { label: 'شهرياً (40كم/يوم)', value: `${monthlyCost40km.toFixed(0)} ج.م` },
+                { label: 'تعبئة 50 لتر', amount: fillCost50 },
+                { label: 'لكل 100 كم (8لتر)', amount: cost100km8L },
+                { label: 'شهرياً (40كم/يوم)', amount: monthlyCost40km },
               ].map(stat => (
-                <div key={stat.label} className="rounded-xl bg-surface-subtle p-2">
+                <div key={stat.label} className="rounded-xl bg-surface-subtle p-2 flex flex-col items-center">
                   <p className="text-[9px] text-text-muted mb-0.5">{stat.label}</p>
-                  <p className="text-xs font-black text-text-primary ltr-number">{stat.value}</p>
+                  <PriceDisplay amount={stat.amount} className="text-xs font-black" currencyClassName="text-[9px] font-bold opacity-80" />
                 </div>
               ))}
             </div>

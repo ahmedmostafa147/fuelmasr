@@ -1,7 +1,7 @@
 import React from 'react'
 import { X, Gauge, Fuel, Car, Zap, Calculator } from 'lucide-react'
-import { formatEGP } from '@/lib/calculator'
 import { fuelPrices } from '@/data/fuel-prices'
+import { PriceDisplay } from './PriceDisplay'
 import type { CarModel } from '@/types'
 
 interface CarDetailsModalProps {
@@ -60,16 +60,18 @@ export function CarDetailsModal({
         {/* Specs Grid */}
         <div className="grid grid-cols-2 gap-3 mb-6">
           {[
-            { icon: Gauge, label: 'الاستهلاك', value: `${car.consumption}`, unit: 'لتر/100كم', color: 'from-blue-500 to-indigo-600' },
-            { icon: Fuel, label: 'سعة الخزان', value: `${car.tankCapacity}`, unit: 'لتر', color: 'from-emerald-500 to-teal-600' },
-            { icon: Car, label: 'مدى الخزان', value: `~${tankRange}`, unit: 'كم', color: 'from-violet-500 to-purple-600' },
-            { icon: Zap, label: 'تعبئة كاملة', value: formatEGP(tankFillCost), unit: '', color: 'from-orange-500 to-red-600' },
+            { icon: Gauge, label: 'الاستهلاك', value: `${car.consumption} لتر/100كم`, color: 'from-blue-500 to-indigo-600' },
+            { icon: Fuel, label: 'سعة الخزان', value: `${car.tankCapacity} لتر`, color: 'from-emerald-500 to-teal-600' },
+            { icon: Car, label: 'مدى الخزان', value: `~${tankRange} كم`, color: 'from-violet-500 to-purple-600' },
+            { icon: Zap, label: 'تعبئة كاملة', value: <PriceDisplay amount={tankFillCost} className="text-base font-black" currencyClassName="text-xs font-bold opacity-80" />, color: 'from-orange-500 to-red-600' },
           ].map((stat, i) => (
-            <div key={i} className="rounded-2xl border border-surface-border bg-surface-subtle p-3 text-center">
+            <div key={i} className="rounded-2xl border border-surface-border bg-surface-subtle p-3 text-center flex flex-col items-center justify-center">
               <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${stat.color} flex items-center justify-center mx-auto mb-1.5 shadow-sm`}>
                 <stat.icon className="w-4 h-4 text-white" />
               </div>
-              <p className="font-black text-text-primary text-base ltr-number">{stat.value}</p>
+              <div className="font-black text-text-primary text-base flex justify-center mb-1">
+                {stat.value}
+              </div>
               <p className="text-[10px] text-text-muted">{stat.label}</p>
             </div>
           ))}
