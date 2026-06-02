@@ -1,5 +1,5 @@
 import React from 'react'
-import { formatEGP } from '@/lib/calculator'
+import { PriceDisplay } from './PriceDisplay'
 import type { FuelType, PriceComparison } from '@/types'
 
 interface FuelComparisonListProps {
@@ -35,11 +35,12 @@ export function FuelComparisonList({
                     </span>
                   )}
                 </span>
-                <span className="ltr-number text-[var(--text-primary)] font-bold">
-                  {formatEGP(comp.monthlyCost)}
+                <span className="flex items-center gap-1 font-bold" style={{ direction: 'ltr' }}>
+                  <PriceDisplay amount={comp.monthlyCost} className="text-xs font-bold" currencyClassName="text-[10px] font-bold opacity-80" />
                   {!isCurrent && (
-                    <span className={`text-[10px] font-bold mr-2 ${diff > 0 ? 'text-red-500' : 'text-emerald-500'}`}>
-                      {diff > 0 ? `+${formatEGP(diff)}` : `${formatEGP(diff)}`}
+                    <span className={`text-[10px] font-bold ml-1.5 flex items-center gap-0.5 ${diff > 0 ? 'text-red-500' : 'text-emerald-500'}`}>
+                      <span>{diff > 0 ? '+' : ''}</span>
+                      <PriceDisplay amount={diff} className="font-bold" currencyClassName="hidden" />
                     </span>
                   )}
                 </span>

@@ -3,6 +3,8 @@ import { Fuel, Copy, Share2, Droplets, TrendingUp, Calendar, Users, Leaf } from 
 import { formatEGP, compareFuelTypes } from '@/lib/calculator'
 import { StatCard } from './StatCard'
 import { FuelComparisonList } from './FuelComparisonList'
+import { PriceDisplay } from './PriceDisplay'
+import { ResultHeaderCard } from './ResultHeaderCard'
 import type { CalculatorInputs, CalculationResult, TripCalculation } from '@/types'
 import type { TabType } from './CalculatorTabs'
 
@@ -66,52 +68,13 @@ export function CalculatorResultsPanel({
   return (
     <div className="lg:col-span-3 flex flex-col gap-4 animate-fade-in-up">
       {/* HERO RESULT CARD */}
-      {isTrip && tripResult && (
-        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 p-6 text-white shadow-xl shadow-blue-500/20">
-          <div className="absolute inset-0 noise" />
-          <div className="relative z-10">
-            <p className="text-blue-100 text-sm font-medium mb-1">إجمالي تكلفة الرحلة</p>
-            <p className="text-5xl font-black mb-1 ltr-number">{formatEGP(tripResult.totalCost)}</p>
-            <p className="text-blue-200 text-sm">لمسافة {tripResult.distance} كم بمعدل {tripResult.consumption} لتر/100كم</p>
-            {inputs.passengers && inputs.passengers > 1 && (
-              <div className="mt-4 rounded-xl bg-white/10 backdrop-blur-sm p-3 flex justify-between items-center">
-                <span className="text-xs text-blue-100 flex items-center gap-1.5"><Users className="w-4 h-4" /> تكلفة الفرد ({inputs.passengers} ركاب)</span>
-                <span className="text-lg font-black ltr-number">{formatEGP(tripResult.totalCost / inputs.passengers)}</span>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {isImpact && impactResult && (
-        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-600 p-6 text-white shadow-xl shadow-emerald-500/20">
-          <div className="absolute inset-0 noise" />
-          <div className="relative z-10">
-            <p className="text-emerald-100 text-sm font-medium mb-1">الزيادة الشهرية في الميزانية</p>
-            <p className="text-5xl font-black mb-1 ltr-number">{formatEGP(impactResult.monthlyIncrease)}</p>
-            <p className="text-emerald-200 text-sm">معدل ارتفاع يبلغ {impactResult.percentageIncrease}%</p>
-          </div>
-        </div>
-      )}
-
-      {!isTrip && !isImpact && result && (
-        <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-orange-600 via-orange-500 to-red-600 p-6 text-white shadow-xl shadow-orange-500/20">
-          <div className="absolute inset-0 noise" />
-          <div className="relative z-10">
-            <p className="text-orange-100 text-sm font-medium mb-1">التكلفة الشهرية التقديرية</p>
-            <p className="text-5xl font-black mb-1 ltr-number">{formatEGP(result.monthlyCost)}</p>
-            <p className="text-orange-200 text-sm">بناءً على {inputs.dailyDistance} كم يومياً × {inputs.daysPerMonth} يوم</p>
-            <div className="mt-4 grid grid-cols-3 gap-3">
-              {[{ label: 'يوميًا', value: formatEGP(result.dailyCost) }, { label: 'أسبوعياً', value: formatEGP(result.weeklyCost) }, { label: 'سنوياً', value: formatEGP(result.yearlyCost) }].map(item => (
-                <div key={item.label} className="rounded-xl bg-white/10 backdrop-blur-sm p-3 text-center">
-                  <p className="text-xs text-orange-200">{item.label}</p>
-                  <p className="text-base font-black ltr-number">{item.value}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+      <ResultHeaderCard
+        activeTab={activeTab}
+        inputs={inputs}
+        result={result}
+        tripResult={tripResult}
+        impactResult={impactResult}
+      />
 
       {/* STATS DETAILS GRID */}
       {isTrip && tripResult && (
@@ -123,9 +86,9 @@ export function CalculatorResultsPanel({
 
       {isImpact && impactResult && (
         <div className="grid grid-cols-3 gap-3">
-          <StatCard icon={Calendar} label="المصروف القديم" value={formatEGP(impactResult.oldMonthlyCost)} color="from-blue-500 to-indigo-600" />
-          <StatCard icon={TrendingUp} label="المصروف الجديد" value={formatEGP(impactResult.newMonthlyCost)} color="from-violet-500 to-purple-600" />
-          <StatCard icon={Fuel} label="الزيادة السنوية" value={formatEGP(impactResult.yearlyIncrease)} color="from-orange-500 to-red-600" />
+          <StatCard icon={Calendar} label="المصروف القديم" value={<PriceDisplay amount={impactResult.oldMonthlyCost} className="text-2xl font-black" currencyClassName="text-sm font-bold opacity-80" />} color="from-blue-500 to-indigo-600" />
+          <StatCard icon={TrendingUp} label="المصروف الجديد" value={<PriceDisplay amount={impactResult.newMonthlyCost} className="text-2xl font-black" currencyClassName="text-sm font-bold opacity-80" />} color="from-violet-500 to-purple-600" />
+          <StatCard icon={Fuel} label="الزيادة السنوية" value={<PriceDisplay amount={impactResult.yearlyIncrease} className="text-2xl font-black" currencyClassName="text-sm font-bold opacity-80" />} color="from-orange-500 to-red-600" />
         </div>
       )}
 
@@ -133,9 +96,9 @@ export function CalculatorResultsPanel({
         <>
           <div className="grid grid-cols-2 gap-3">
             <StatCard icon={Droplets} label="لترات شهرياً" value={`${result.monthlyLiters} لتر`} sub={`${result.dailyLiters} لتر/يوم`} color="from-blue-500 to-cyan-600" />
-            <StatCard icon={TrendingUp} label="تكلفة كل 100 كم" value={formatEGP(result.costPer100km)} color="from-violet-500 to-purple-600" />
-            <StatCard icon={Fuel} label="تعبئة خزان كاملة" value={formatEGP(result.tankFillCost)} sub={`${inputs.tankCapacity ?? 50} لتر`} color="from-emerald-500 to-teal-600" />
-            <StatCard icon={Calendar} label="تعبئة في السنة" value={`${result.tankFillCount} مرة`} sub={formatEGP(result.yearlyCost)} color="from-amber-500 to-orange-600" />
+            <StatCard icon={TrendingUp} label="تكلفة كل 100 كم" value={<PriceDisplay amount={result.costPer100km} className="text-2xl font-black" currencyClassName="text-sm font-bold opacity-80" />} color="from-violet-500 to-purple-600" />
+            <StatCard icon={Fuel} label="تعبئة خزان كاملة" value={<PriceDisplay amount={result.tankFillCost} className="text-2xl font-black" currencyClassName="text-sm font-bold opacity-80" />} sub={`${inputs.tankCapacity ?? 50} لتر`} color="from-emerald-500 to-teal-600" />
+            <StatCard icon={Calendar} label="تعبئة في السنة" value={`${result.tankFillCount} مرة`} sub={<PriceDisplay amount={result.yearlyCost} className="text-xs font-bold" currencyClassName="text-[10px] font-bold" />} color="from-amber-500 to-orange-600" />
           </div>
 
           <FuelComparisonList comparisons={comparisons} currentFuelType={inputs.fuelType} currentMonthlyCost={result.monthlyCost} />

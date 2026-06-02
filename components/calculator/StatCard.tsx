@@ -3,8 +3,8 @@ import React from 'react'
 interface StatCardProps {
   icon: React.ElementType
   label: string
-  value: string
-  sub?: string
+  value: React.ReactNode
+  sub?: React.ReactNode
   color: string
   delay?: number
 }
@@ -29,7 +29,7 @@ export function StatCard({
         </div>
       </div>
       <p className="text-xs font-medium text-[var(--text-muted)] mb-1">{label}</p>
-      <p className="text-2xl font-black text-[var(--text-primary)] ltr-number">{value}</p>
+      <p className="text-2xl font-black text-[var(--text-primary)]">{value}</p>
       {sub && <p className="text-xs text-[var(--text-muted)] mt-1">{sub}</p>}
     </div>
   )
