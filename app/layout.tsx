@@ -30,7 +30,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }}
         />
         {/* Google AdSense */}
-        {/* <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossOrigin="anonymous" /> */}
+        <meta name="google-adsense-account" content="ca-pub-4426111979704485" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4426111979704485"
+          crossOrigin="anonymous"
+        />
       </head>
       <body className="font-sans bg-[var(--surface-bg)] text-[var(--text-primary)]" suppressHydrationWarning>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
