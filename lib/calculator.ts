@@ -124,12 +124,11 @@ export function calculatePriceImpact(
 }
 
 export function formatEGP(amount: number): string {
-  return new Intl.NumberFormat('ar-EG', {
-    style: 'currency',
-    currency: 'EGP',
+  const formatted = new Intl.NumberFormat('en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   }).format(amount)
+  return `${formatted} ج.م`
 }
 
 export function formatNumber(num: number, decimals = 1): string {

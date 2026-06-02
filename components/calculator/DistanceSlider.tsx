@@ -10,7 +10,7 @@ interface DistanceSliderProps {
 export function DistanceSlider({ isTrip, value, onChange }: DistanceSliderProps) {
   if (isTrip) {
     return (
-      <InputRow label="مسافة الرحلة" hint={`${value} كم`}>
+      <InputRow label="مسافة الرحلة" hint={`${value} كم`} highlightHint>
         <input
           type="range"
           min="10"
@@ -28,7 +28,7 @@ export function DistanceSlider({ isTrip, value, onChange }: DistanceSliderProps)
   }
 
   return (
-    <InputRow label="المسافة اليومية" hint={`${value} كم`}>
+    <InputRow label="المسافة اليومية" hint={`${value} كم`} highlightHint>
       <input
         type="range"
         min="5"

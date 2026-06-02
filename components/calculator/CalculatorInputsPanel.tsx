@@ -47,7 +47,7 @@ export function CalculatorInputsPanel({
         />
 
         {/* Fuel Consumption */}
-        <InputRow label="استهلاك الوقود" hint={`${inputs.consumption} لتر/100كم`}>
+        <InputRow label="استهلاك الوقود" hint={`${inputs.consumption} لتر/100كم`} highlightHint>
           <input
             type="range"
             min="4"
@@ -115,7 +115,7 @@ export function CalculatorInputsPanel({
 
         {/* Days or Passengers */}
         {isTrip ? (
-          <InputRow label="عدد الركاب لتقسيم التكلفة" hint={`${inputs.passengers ?? 1} فرد`}>
+          <InputRow label="عدد الركاب لتقسيم التكلفة" hint={`${inputs.passengers ?? 1} فرد`} highlightHint>
             <input
               type="range"
               min="1"
@@ -130,7 +130,7 @@ export function CalculatorInputsPanel({
             </div>
           </InputRow>
         ) : (
-          <InputRow label="أيام الاستخدام شهرياً" hint={`${inputs.daysPerMonth} يوم`}>
+          <InputRow label="أيام الاستخدام شهرياً" hint={`${inputs.daysPerMonth} يوم`} highlightHint>
             <input
               type="range"
               min="1"
